@@ -1,9 +1,12 @@
+#include "Language/script.hpp"
 #include <cstring>
 #include <git2/common.h>
 #include <git2/global.h>
 #include <help.hpp>
 #include <init.hpp>
 #include <repository_managerent.hpp>
+#include <lua.hpp>
+
 
 int main(int argc,char** argv){
 
@@ -22,8 +25,16 @@ int main(int argc,char** argv){
             initCebeciEngine();
             return 0;
         }
+        if(!strcmp(argv[1], "test")){
+            Language::Script* script= new Language::Script("Test.cpml");
+
+            script->execute();
+
+            return 0;
+        }
     }
     
     printHelp();
+
     return 0;
 }
